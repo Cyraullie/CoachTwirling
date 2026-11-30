@@ -2,7 +2,10 @@ import React, { Component } from "react";
 import {
   StyleSheet,
   View,
+  Text,
+  ScrollView
 } from "react-native";
+
 class HomeScreen extends Component {
     constructor(props) {
         super(props),
@@ -12,7 +15,7 @@ class HomeScreen extends Component {
     render() {
         return (
             <View style={styles.container}>
-                sdvjsdpn
+              <Text>Bienvenue</Text>
             </View>
         );
     }
@@ -25,7 +28,6 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     textAlign: "center",
     alignContent: "flex-end",
-    justifyContent: "space-between"
   },
   tabArea: {
     
