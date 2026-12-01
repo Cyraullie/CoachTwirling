@@ -1,31 +1,34 @@
-version: "3.8"
 services:
   mysql:
     image: mysql:8.0
-    container_name: mysql
+    container_name: coach-twirling-mysql
+    restart: unless-stopped
     volumes:
-      - ./db:/var/lib/mysql
-      - ./init.sql:/init.sql
+      - db:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
       MYSQL_USER: ${DB_USERNAME}
       MYSQL_PASSWORD: ${DB_PASSWORD}
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     ports:
-      - 3306:3306
+      - "3307:3306"
     networks:
       - twirling-exa
+    env_file:
+      - secrets/.env
 
   phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: coach-twirling-phpmyadmin
+    restart: unless-stopped
     depends_on:
       - mysql
-    image: phpmyadmin/phpmyadmin
-    container_name: phpmyadmin
     environment:
       PMA_HOST: mysql
       PMA_PORT: 3306
     ports:
-      - 8181:80
+      - "8181:80"
     networks:
       - twirling-exa
 

@@ -15,6 +15,16 @@ $app = new Illuminate\Foundation\Application(
     $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
 );
 
+use Dotenv\Dotenv;
+
+$basePath = dirname(__DIR__, 2);
+
+Dotenv::createImmutable($basePath, 'secrets/.env')->safeLoad();
+
+$app = new Illuminate\Foundation\Application(
+    $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
+);
+
 /*
 |--------------------------------------------------------------------------
 | Bind Important Interfaces

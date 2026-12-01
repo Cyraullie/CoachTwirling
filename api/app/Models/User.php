@@ -18,10 +18,12 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+		'name',
+		'email',
+		'password',
+		'is_coach',
+		'is_admin',
+	];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -38,8 +40,23 @@ class User extends Authenticatable
      *
      * @var array<string, string>
      */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-    ];
+	protected function casts(): array
+	{
+		return [
+			'email_verified_at' => 'datetime',
+			'password' => 'hashed',
+			'is_coach' => 'boolean',
+			'is_admin' => 'boolean',
+		];
+	}
+
+	public function isAdmin(): bool
+	{
+		return $this->is_admin;
+	}
+
+	public function isCoach(): bool
+	{
+		return $this->is_coach;
+	}
 }
