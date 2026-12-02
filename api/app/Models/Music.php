@@ -10,5 +10,9 @@ class Music extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['name', 'extension', 'filename'];
+    protected $fillable = [
+		'name',
+		'filename',
+		'image_filepath',
+	];
 }
