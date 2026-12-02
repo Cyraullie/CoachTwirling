@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Http\Request;
@@ -26,6 +25,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Musiques
     Route::get('/musics', [MusicController::class, 'show_all']);
+	Route::get('/musics/{music}/audio', [MusicController::class, 'audio']);
+	Route::get('/musics/{music}/image', [MusicController::class, 'image']);
 
     // Consultations
     Route::get('/group_elements', [GroupElementController::class, 'show_all']);

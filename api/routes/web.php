@@ -12,21 +12,21 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1');
 });
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
-	Route::middleware('auth')->group(function () {
-		Route::get('/music', function () {
-			return Inertia::render('Music');
-		})->name('music.index');
 
-		Route::middleware('admin')->group(function () {
-			Route::get('/music/new', function () {
-				return Inertia::render('Music/New');
-			})->name('music.create');
-		});
-	});
+    Route::get('/music', function () {
+        return Inertia::render('Music');
+    })->name('music.index');
+
+    Route::middleware('admin')->group(function () {
+        Route::get('/music/new', function () {
+            return Inertia::render('Music/New');
+        })->name('music.create');
+    });
 });

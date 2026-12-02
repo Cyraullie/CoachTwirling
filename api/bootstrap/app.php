@@ -1,4 +1,3 @@
-
 <?php
 
 $app = new Illuminate\Foundation\Application(

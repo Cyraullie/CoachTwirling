@@ -32,23 +32,22 @@ class AthleteController extends Controller
 
     public function update(Request $request, $id)
     {
-        $validated = $request->validate([
-            'firstname' => ['sometimes', 'required', 'string', 'max:255'],
-            'group1' => [
-                'sometimes',
-                Rule::in(['vide', 'aucun']),
-                'nullable',
-                'integer',
-                'exists:group_athletes,id',
-            ],
-            'group2' => [
-                'sometimes',
-                Rule::in(['vide', 'aucun']),
-                'nullable',
-                'integer',
-                'exists:group_athletes,id',
-            ],
-        ]);
+		$rules = [
+			'firstname' => ['sometimes', 'required', 'string', 'max:255'],
+		];
+
+		foreach (['group1', 'group2'] as $group) {
+			$rules[$group] = ['sometimes', 'nullable'];
+
+			if (in_array($request->input($group), ['vide', 'aucun'], true)) {
+				$rules[$group][] = Rule::in(['vide', 'aucun']);
+			} else {
+				$rules[$group][] = 'integer';
+				$rules[$group][] = 'exists:group_athletes,id';
+			}
+		}
+
+		$validated = $request->validate($rules);
 
         $athlete = Athlete::findOrFail($id);
 
