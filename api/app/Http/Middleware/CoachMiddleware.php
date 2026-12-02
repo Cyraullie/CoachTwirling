@@ -10,7 +10,9 @@ class CoachMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->user() || !$request->user()->isCoach()) {
+        $user = $request->user();
+
+        if (!$user || (!$user->isCoach() && !$user->isAdmin())) {
             abort(403, 'Accès réservé aux coachs.');
         }
 

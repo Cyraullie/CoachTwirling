@@ -1,32 +1,26 @@
-import { router, Head } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import AppLayout from "../Layouts/AppLayout";
 
 export default function Home() {
-    const logout = () => {
-        router.post("/logout");
-    };
-
     return (
-        <>
-            <Head title="Accueil" />
+        <AppLayout title="Accueil">
+            <section className="rounded-2xl bg-white p-8 shadow-sm">
+                <h1 className="text-3xl font-bold">
+                    Bienvenue sur CoachTwirling
+                </h1>
 
-            <main className="min-h-screen bg-gray-100 p-8">
-                <header className="mx-auto flex max-w-5xl items-center justify-between">
-                    <h1 className="text-3xl font-bold">CoachTwirling</h1>
+                <p className="mt-3 text-gray-600">
+                    Retrouvez les musiques et les outils nécessaires à vos
+                    entraînements.
+                </p>
 
-                    <button
-                        onClick={logout}
-                        className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
-                    >
-                        Déconnexion
-                    </button>
-                </header>
-
-                <section className="mx-auto mt-12 max-w-5xl">
-                    <p className="text-gray-600">
-                        Laravel 13 + React + Inertia fonctionnent !
-                    </p>
-                </section>
-            </main>
-        </>
+                <Link
+                    href="/music"
+                    className="mt-6 inline-flex rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
+                >
+                    Écouter les musiques
+                </Link>
+            </section>
+        </AppLayout>
     );
 }

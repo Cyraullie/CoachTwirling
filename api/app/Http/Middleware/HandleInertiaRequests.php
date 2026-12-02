@@ -33,11 +33,24 @@ class HandleInertiaRequests extends Middleware
      *
      * @return array<string, mixed>
      */
-    public function share(Request $request): array
-    {
-        return [
-            ...parent::share($request),
-            //
-        ];
-    }
+    
+	public function share(Request $request): array
+	{
+		return [
+			...parent::share($request),
+
+			'auth' => [
+				'user' => $request->user()
+					? [
+						'id' => $request->user()->id,
+						'name' => $request->user()->name,
+						'email' => $request->user()->email,
+						'is_admin' => $request->user()->isAdmin(),
+						'is_coach' => $request->user()->isCoach(),
+					]
+					: null,
+			],
+		];
+	}
+
 }
