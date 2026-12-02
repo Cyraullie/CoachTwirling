@@ -29,7 +29,12 @@ export default function AppLayout({ title, children }) {
                             >
                                 Accueil
                             </Link>
-
+                            <Link
+                                href="/athletes"
+                                className="text-sm font-medium hover:text-blue-600"
+                            >
+                                Athlètes
+                            </Link>
                             <Link
                                 href="/music"
                                 className="text-sm font-medium hover:text-blue-600"

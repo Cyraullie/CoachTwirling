@@ -23,6 +23,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/music', function () {
         return Inertia::render('Music');
     })->name('music.index');
+	Route::get('/athletes', function () {
+		return Inertia::render('Athletes/Index');
+	})->name('athletes.index');
 
     Route::middleware('admin')->group(function () {
         Route::get('/music/new', function () {
