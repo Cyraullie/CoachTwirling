@@ -2,39 +2,42 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Level;
 use App\Models\GroupElement;
+use App\Models\Level;
+use Illuminate\Http\Request;
 
 class LevelController extends Controller
 {
     public function show_all(Request $request, $group_elements_id)
     {
-        $levels = Level::where("group_element_id", $group_elements_id)->get();
-        return $levels;
+        GroupElement::findOrFail($group_elements_id);
+
+        return Level::where('group_element_id', $group_elements_id)->get();
     }
 
     public function store(Request $request)
     {
-        try {
-            $level = new Level();
-            $level->name = $request->input("name");
-            $level->group_element_id = $request->input("group_element_id");
-            $level->save();
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'group_element_id' => ['required', 'integer', 'exists:group_elements,id'],
+        ]);
 
-            return response("Ok", 200);
-        } catch (\Exception $e) {
-            return response('Bad request:' . $e->getMessage(), 400);
-        }
+        Level::create($validated);
+
+        return response('Ok', 200);
     }
 
-    public function show($group_elements_id, $levels_id){
-        $level = Level::find($levels_id);
-        $groupElement = GroupElement::find($group_elements_id);
-        
-        $array = [strtoupper($groupElement["name"]), strtoupper($level["name"])];
+    public function show($group_elements_id, $levels_id)
+    {
+        $groupElement = GroupElement::findOrFail($group_elements_id);
 
-        return $array;
+        $level = Level::where('id', $levels_id)
+            ->where('group_element_id', $groupElement->id)
+            ->firstOrFail();
+
+        return [
+            strtoupper($groupElement->name),
+            strtoupper($level->name),
+        ];
     }
 }

@@ -8,7 +8,7 @@ class Element extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['name', 'level_id'];
+    protected $fillable = ['name', 'level_id', 'link'];
 
     public function level() {
         return $this->belongsTo(Level::class, 'level_id');

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\StateElement;
 
@@ -10,24 +9,20 @@ class StateElementController extends Controller
 {
     public function update(Request $request)
     {
-        $variation_id = $request->input("variation_id");
-        $athlete_id = $request->input("athlete_id");
-        $newState = $request->input("state");
+        $validated = $request->validate([
+            'variation_id' => ['required', 'integer', 'exists:variations,id'],
+            'athlete_id' => ['required', 'integer', 'exists:athletes,id'],
+            'state' => ['required', 'string', 'in:PC,C,R,V'],
+        ]);
 
+        $stateElement = StateElement::firstOrNew([
+            'variation_id' => $validated['variation_id'],
+            'athlete_id' => $validated['athlete_id'],
+        ]);
 
-        $stateExistant = StateElement::where("variation_id", $variation_id)
-                                    ->where("athlete_id", $athlete_id)
-                                    ->first();
-        if($stateExistant){
-            //update
-            $stateExistant->update([
-                "state" => $newState,
-            ]);
-        }else {
-            //insert
-            StateElement::create(array_merge(["variation_id" => $variation_id, "athlete_id" => $athlete_id, "state" => $newState]));
-        }
+        $stateElement->state = $validated['state'];
+        $stateElement->save();
 
-        
+        return response('Ok', 200);
     }
 }

@@ -2,40 +2,45 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Variation;
 use App\Models\Athlete;
-use App\Models\GroupAthlete;
-use App\Models\StateElement;
 use App\Models\Element;
+use App\Models\GroupAthlete;
+use App\Models\GroupElement;
+use App\Models\Level;
+use App\Models\Variation;
+use Illuminate\Http\Request;
 
 class VariationController extends Controller
 {
     public function show_all(Request $request, $group_elements_id, $levels_id, $elements_id)
     {
-        $array = [];
-        $array[0] = Variation::where("element_id", $elements_id)->get();
-        $array[1] = Athlete::with("stateElements")->get();
-        $array[2] = GroupAthlete::all();
-        $array[3] = Element::find($elements_id);
+        GroupElement::findOrFail($group_elements_id);
 
-        return $array;
+        Level::where('id', $levels_id)
+            ->where('group_element_id', $group_elements_id)
+            ->firstOrFail();
+
+        $element = Element::where('id', $elements_id)
+            ->where('level_id', $levels_id)
+            ->firstOrFail();
+
+        return [
+            Variation::where('element_id', $element->id)->get(),
+            Athlete::with('stateElements')->get(),
+            GroupAthlete::all(),
+            $element,
+        ];
     }
 
-    
     public function store(Request $request)
     {
-        try {
-            $variation = new Variation();
-            $variation->name = $request->input("name");
-            $variation->element_id = $request->input("element_id");
-            $variation->save();
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'element_id' => ['required', 'integer', 'exists:elements,id'],
+        ]);
 
-            return response("Ok", 200);
-        } catch (\Exception $e) {
-            return response('Bad request:' . $e->getMessage(), 400);
-        }
+        Variation::create($validated);
+
+        return response('Ok', 200);
     }
 }
-

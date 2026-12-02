@@ -2,35 +2,31 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\GroupElement;
+use Illuminate\Http\Request;
 
 class GroupElementController extends Controller
 {
     public function show_all()
     {
-        $groupElems = GroupElement::all();
-        return $groupElems;
+        return GroupElement::all();
     }
 
-    
     public function store(Request $request)
     {
-        try {
-            $groupElement = new GroupElement();
-            $groupElement->name = $request->input("name");
-            $groupElement->save();
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+        ]);
 
-            return response("Ok", 200);
-        } catch (\Exception $e) {
-            return response('Bad request:' . $e->getMessage(), 400);
-        }
-        
+        GroupElement::create($validated);
+
+        return response('Ok', 200);
     }
 
-    public function show($group_elements_id){
-        $groupElement = GroupElement::find($group_elements_id);
-        return strtoupper($groupElement["name"]);
+    public function show($group_elements_id)
+    {
+        $groupElement = GroupElement::findOrFail($group_elements_id);
+
+        return strtoupper($groupElement->name);
     }
 }
