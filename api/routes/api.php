@@ -31,6 +31,9 @@ Route::middleware('auth:sanctum')->group(function () {
     // Consultations
     Route::get('/group_elements', [GroupElementController::class, 'show_all']);
     Route::get('/athletes', [AthleteController::class, 'show_all']);
+	Route::get('/athlete-groups', function () {
+		return \App\Models\GroupAthlete::orderBy('name')->get();
+	});
 
     Route::get('/group_elements/{group_elements_id}', [GroupElementController::class, 'show']);
 
@@ -53,6 +56,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Administration du catalogue
     Route::middleware('admin')->group(function () {
+		Route::delete('/athlete/{id}', [AthleteController::class, 'destroy']);
         Route::post('/newGroupElement', [GroupElementController::class, 'store']);
         Route::post('/newLevel', [LevelController::class, 'store']);
         Route::post('/newElement', [ElementController::class, 'store']);

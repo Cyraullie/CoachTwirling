@@ -8,10 +8,13 @@ use Illuminate\Validation\Rule;
 
 class AthleteController extends Controller
 {
-    public function show_all()
-    {
-        return Athlete::all();
-    }
+	public function show_all()
+	{
+		return Athlete::with([
+			'groupAthlete1',
+			'groupAthlete2',
+		])->orderBy('firstname')->get();
+	}
 
     public function store(Request $request)
     {
@@ -73,4 +76,18 @@ class AthleteController extends Controller
 
         return response('Ok', 200);
     }
+
+	public function destroy($id)
+	{
+		$athlete = Athlete::findOrFail($id);
+
+		\Illuminate\Support\Facades\DB::transaction(function () use ($athlete) {
+			$athlete->stateElements()->delete();
+			$athlete->delete();
+		});
+
+		return response()->json([
+			'message' => 'Athlète supprimé avec succès.',
+		]);
+	}
 }

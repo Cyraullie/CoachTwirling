@@ -26,7 +26,12 @@ Route::middleware('auth')->group(function () {
 	Route::get('/athletes', function () {
 		return Inertia::render('Athletes/Index');
 	})->name('athletes.index');
-
+	Route::middleware('coach')->group(function () {
+		Route::get('/athletes/new', function () {
+			return Inertia::render('Athletes/New');
+		})->name('athletes.create');
+	});
+	
     Route::middleware('admin')->group(function () {
         Route::get('/music/new', function () {
             return Inertia::render('Music/New');
