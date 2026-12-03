@@ -9,6 +9,7 @@ use App\Http\Controllers\AthleteController;
 use App\Http\Controllers\MusicController;
 use App\Http\Controllers\VariationController;
 use App\Http\Controllers\StateElementController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -64,5 +65,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::post('/musics', [MusicController::class, 'store']);
         Route::delete('/musics/{music}', [MusicController::class, 'destroy']);
+		// Administration des comptes
+		Route::get('/users', [AdminUserController::class, 'index']);
+		Route::post('/users', [AdminUserController::class, 'store']);
+		Route::put('/users/{user}', [AdminUserController::class, 'update']);
+		Route::delete('/users/{user}', [AdminUserController::class, 'destroy']);
     });
 });
