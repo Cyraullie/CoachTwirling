@@ -2,7 +2,7 @@ import { Head, useForm } from "@inertiajs/react";
 
 export default function Login() {
     const { data, setData, post, processing, errors } = useForm({
-        email: "",
+        name: "",
         password: "",
         remember: false,
     });
@@ -29,21 +29,21 @@ export default function Login() {
                     </div>
 
                     <div>
-                        <label htmlFor="email" className="block font-medium">
-                            Adresse e-mail
+                        <label htmlFor="name" className="block font-medium">
+                            nom d'utilisateur
                         </label>
                         <input
-                            id="email"
-                            type="email"
+                            id="name"
+                            type="name"
                             autoComplete="username"
-                            value={data.email}
-                            onChange={(e) => setData("email", e.target.value)}
+                            value={data.name}
+                            onChange={(e) => setData("name", e.target.value)}
                             className="mt-1 w-full rounded-lg border p-3"
                             required
                         />
-                        {errors.email && (
+                        {errors.name && (
                             <p className="mt-1 text-sm text-red-600">
-                                {errors.email}
+                                {errors.name}
                             </p>
                         )}
                     </div>
