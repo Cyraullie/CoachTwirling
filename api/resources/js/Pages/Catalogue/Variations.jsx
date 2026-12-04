@@ -187,29 +187,43 @@ export default function Variations({ groupElementId, levelId, elementId }) {
 
                 {!loading && element?.link && (
                     <section className="mb-8">
-                        <h2 className="mb-3 text-lg font-semibold">Vidéo</h2>
+                        <h2 className="mb-3 text-lg font-semibold text-gray-900">
+                            Vidéo de démonstration
+                        </h2>
 
-                        {videoUrl ? (
-                            <div className="aspect-video overflow-hidden rounded-lg bg-black">
+                        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                            <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                    <p className="font-semibold text-gray-900">
+                                        {element.name}
+                                    </p>
+                                    <p className="text-sm text-gray-500">
+                                        Voir la démonstration complète sur Vimeo
+                                    </p>
+                                </div>
+
                                 <a
                                     href={element.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="mt-2 inline-block text-sm text-blue-600 hover:underline"
+                                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                                 >
-                                    Ouvrir la vidéo sur Vimeo
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        className="h-5 w-5"
+                                    >
+                                        <path d="M14 3h7v7" />
+                                        <path d="M10 14 21 3" />
+                                        <path d="M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6" />
+                                    </svg>
+                                    Voir sur Vimeo
                                 </a>
                             </div>
-                        ) : (
-                            <a
-                                href={element.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-blue-600 hover:underline"
-                            >
-                                Voir la vidéo
-                            </a>
-                        )}
+                        </div>
                     </section>
                 )}
 
